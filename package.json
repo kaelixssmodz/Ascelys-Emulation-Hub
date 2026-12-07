@@ -1,0 +1,37 @@
+{
+  "name": "ascelys-emulation-hub",
+  "version": "0.1.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "net.ascelys.emulationhub",
+    "productName": "Ascelys Emulation Hub",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "files": [
+      "*.js",
+      "*.html",
+      "*.css",
+      "package.json",
+      "assets/**/*"
+    ],
+    "asar": true
+  },
+  "author": "Kaelixss",
+  "description": "Ascelys Emulation Hub \u2014 Early Access",
+  "dependencies": {
+    "discord-rpc": "^4.0.1"
+  }
+}
