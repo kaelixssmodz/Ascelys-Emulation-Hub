@@ -16,3 +16,6 @@ V1.2: Games / Jeux tab. Select a console, then Import games (multiple files supp
 PUBLIC 0.1.0: Discord Rich Presence via local Discord desktop IPC, application ID 1579275717395488942. Upload ascelys_logo to the application's Rich Presence Art Assets. Discord button toggles activity sharing (enabled by default). No bot, token or guild needed. Game titles are shared while the launched process runs; disable Discord to keep them private. This package restores the supplied music as default; redistribution permission has not been established. Do not publish the bundled track without permission. Intro duration is approximately 3.5 seconds. Discord connection, Windows build and emulator runtime not tested. No GitHub publication performed.
 
 Dashboard update (0.1.0): Home, recent games, favorites, native recompilations with custom categories and local covers, independent library layouts and cover sizes, Ascelys / Windows 11 inspired light and dark / system themes. Theme and layout preferences are stored locally. Native executables must be supplied by the user. Windows 11 themes are CSS approximations, not native Mica/Acrylic. Resume launches the last game, not a save state. Music retained; verify redistribution rights before publishing.
+
+
+Music (user-provided): Copyright Nintendo, 2011. Redistribution requires appropriate rights.
