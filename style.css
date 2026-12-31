@@ -97,3 +97,38 @@ body.big dialog.dolphin-settings .dolphin-row select{min-height:44px;padding:10p
 .footer-credit{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;line-height:1.2;padding:6px 8px;border-radius:8px}.footer-credit svg{width:18px;height:18px;flex:none;color:#b5a1ff}.footer-credit strong{font-weight:600}.footer-credit:hover,.footer-credit:focus-visible{background:rgba(125,99,215,.15);outline:1px solid #9875ff}.big:has(#splash:not(.done)) .footer-credit{visibility:hidden}body.big[data-theme=light] .footer-credit svg{color:#51418d}body.big[data-theme=light] .footer-credit:hover,body.big[data-theme=light] .footer-credit:focus-visible{background:rgba(81,65,141,.1)}
 
 .asc-tour{position:fixed;inset:0;z-index:9998;isolation:isolate;overflow:hidden;color:#f5f2ff;font-family:inherit}.tour-spot{position:absolute;border:2px solid #b5a1ff;border-radius:16px;box-shadow:0 0 0 200vmax rgba(0,0,0,.78),0 0 28px 8px #9875ff99;transition:top .28s,left .28s,width .28s,height .28s;pointer-events:none;animation:tour-glow .45s ease-out}.tour-panel{position:absolute;left:50%;transform:translateX(-50%);width:min(620px,90vw);box-sizing:border-box;background:#101222f5;color:#f5f2ff;border:1px solid #9875ff;border-radius:18px;padding:24px;box-shadow:0 12px 50px #000b;z-index:2;animation:tour-enter .25s ease-out}.tour-panel h2{margin:8px 0;font-size:clamp(20px,2vw,30px)}.tour-panel p{line-height:1.5;margin:12px 0 20px}.tour-count{color:#c1afff;font-weight:700}.tour-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}.tour-actions button{padding:12px 18px;border-radius:12px;border:1px solid #8271bb;background:#202238;color:white;cursor:pointer}.tour-actions .tour-next{background:#6543b9}.tour-actions .tour-dismiss{background:#f5cf48;color:#171207;font-weight:700;border-color:#ffe58a}.tour-actions button:focus-visible{outline:3px solid #fff;outline-offset:3px}@keyframes tour-enter{from{opacity:0;transform:translateX(-50%) scale(.96)}to{opacity:1;transform:translateX(-50%) scale(1)}}@keyframes tour-glow{from{opacity:.5}to{opacity:1}}@media(prefers-reduced-motion:reduce){.tour-panel,.tour-spot{animation:none;transition:none}}
+
+/* GitHub updater — immediately before the clock, with a gentle yellow shimmer. */
+.top-status #updateButton {
+  position:relative; isolation:isolate; overflow:hidden; flex:none;
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:34px; padding:7px clamp(8px,1vw,15px); border-radius:9px;
+  border:1px solid #ffffff30; background:#14162cbb; color:#e7e4f0;
+  font-family:inherit; line-height:1.2;
+  font-size:clamp(10px,0.86vw,15px); font-weight:700; letter-spacing:0;
+  white-space:nowrap; transform:none;
+}
+.top-status #updateButton:hover:not(:disabled), .top-status #updateButton:focus-visible {
+  outline:2px solid #d7caff; outline-offset:3px; transform:none;
+}
+.top-status #updateButton:disabled {opacity:1;cursor:default}
+#updateLabel {position:relative;z-index:2}
+#updateProgress {position:absolute;inset:auto auto 0 0;height:3px;width:0;background:#ffe36a;z-index:1;transition:width .25s ease}
+.top-status #updateButton.update-glow {
+  border-color:#ffe066; color:#fff1a4; background:#3c2b0b;
+  box-shadow:0 0 13px #ffcf454d; animation:ascelys-update-glow 2.8s ease-in-out infinite;
+}
+.top-status #updateButton.update-glow::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 25%,#ffe48a35 50%,transparent 75%);
+  transform:translateX(-130%);animation:ascelys-update-shine 3.2s ease-in-out infinite;
+}
+@keyframes ascelys-update-glow {0%,100%{box-shadow:0 0 7px #ffcf453b}50%{box-shadow:0 0 18px #ffdc65a0}}
+@keyframes ascelys-update-shine {0%,25%{transform:translateX(-130%)}75%,100%{transform:translateX(130%)}}
+body.big[data-theme=light] .top-status #updateButton {background:#fff;border-color:#aaa0c2;color:#30244b}
+body.big[data-theme=light] .top-status #updateButton.update-glow {background:#fff1ad;border-color:#b98715;color:#5a3b00}
+@media (prefers-reduced-motion:reduce) {
+  .top-status #updateButton.update-glow,.top-status #updateButton.update-glow::before {animation:none}
+}
+
+#emulatorLinks{display:none}body:has(#library.active) #emulatorLinks{display:block;margin:12px 0 24px}#emulatorLinks h2{font-size:clamp(20px,2vw,32px);margin:10px 0 14px}.emu-link-list{border:1px solid var(--border,#ffffff25);border-radius:16px;background:var(--tile,#151525);padding:0 18px}.emu-link-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}.emu-link-row+.emu-link-row{border-top:1px solid var(--border,#ffffff25)}.emu-link-info{display:grid;gap:4px;min-width:0}.emu-link-info span{font-size:.85em;opacity:.75}.emu-link-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.emu-link-actions button{white-space:nowrap;padding:10px 14px;border-radius:10px}.emu-link-actions .emu-download{background:#503b85;color:#fff;border-color:#8065bb}body[data-theme=ascelys] .emu-link-list{background:var(--asc-control);border-color:var(--asc-border)}body.big[data-theme=ascelys] #emulatorLinks .emu-download{background:#503b85;color:#fff}body:has(#library.active) #cards .actions button{white-space:nowrap;overflow-wrap:normal;word-break:normal} @media(max-width:600px){.emu-link-row{align-items:flex-start;flex-direction:column}.emu-link-actions{justify-content:flex-start}}
