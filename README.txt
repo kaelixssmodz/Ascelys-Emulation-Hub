@@ -1,4 +1,4 @@
-Ascelys Emulation Hub 1.0.0 — Official Release — The Emulation Core Update
+Ascelys Emulation Hub 0.2.1 — Early Access — The Emulation Core Update
 Install Node.js LTS, then double-click Compiler.bat. The dist folder contains the Windows installer and portable executable. Internet access is required for compilation. Select each installed emulator's EXE; its embedded Windows icon is loaded automatically. Before configuration, a letter placeholder is displayed. EN/FR switches the interface language and saves your preference. Emulators are not bundled. Windows execution and packaging have not been tested here.
 
 V1.2: Games / Jeux tab. Select a console, then Import games (multiple files supported). Files remain in their original location. Remove only removes the library entry. Configure the matching emulator first. PS3: select the game's EBOOT.BIN; Wii U: select RPX or WUA; Xbox 360: select ISO or XEX. Launch arguments may vary by emulator version. No ROMs, firmware or BIOS included. Windows runtime not tested.
@@ -23,7 +23,7 @@ Music (user-provided): Copyright Nintendo, 2011. Redistribution requires appropr
 0.2.1 — GitHub auto-updater
 Repository: https://github.com/kaelixssmodz/Ascelys-Emulation-Hub
 - Windows Setup (NSIS): checks GitHub Releases after startup and every 30 minutes. Checks can also be started with the Update button next to the clock. New versions download in the background. The button shimmers yellow during download and when ready. Click Install update and confirm to restart. Running emulators/games must be closed first.
-- Portable: detects new stable versions automatically and opens the official latest release on click; download the new portable executable manually. No in-place installation for portable or automatic installation when quitting.
+- Portable: detects new stable and prerelease versions automatically and opens the selected official release on click; download the new portable executable manually. No in-place installation for portable or automatic installation when quitting.
 - Development (npm start): installation disabled. Test update logic using npm test.
 - Builds use Electron Builder's GitHub provider with publishing disabled locally. No token is embedded. The installed updater validates the SHA-512 hash from the release metadata; code-sign release installers for publisher verification.
 - Existing app ID and user-data path unchanged. Keep your local assets folder including icon.ico, icon.png, aura.webp and other UI artwork; the current main branch does not contain those files. Music is not supplied in this patch; only include music you have permission to redistribute.
@@ -31,7 +31,9 @@ Repository: https://github.com/kaelixssmodz/Ascelys-Emulation-Hub
 Publishing subsequent versions:
 1. Bump package.json and package-lock.json together with npm version 0.2.2 --no-git-tag-version (use your actual new version); update the footer version in index.html if desired.
 2. Run Compiler.bat or npm install followed by npm run build on Windows. The dist folder should contain Ascelys-Setup-<version>-x64.exe, its .blockmap file, latest.yml and Ascelys-Portable-<version>-x64.exe.
-3. On GitHub, create a Release with a matching tag (e.g. v0.2.2), targeting main. Upload the generated installer, latest.yml, .blockmap and optional portable EXE as release assets. Keep filenames unchanged, publish as a normal release (not draft or prerelease) and do not replace the files from the same version after publication.
+3. On GitHub, create a Release with a matching tag (e.g. v0.2.2), targeting master. Upload the generated installer, latest.yml, .blockmap and optional portable EXE as release assets. Keep filenames unchanged, publish as a normal release or prerelease (not draft) and do not replace the files from the same version after publication.
 4. Users must first install the 0.2.1 Setup (older 0.2.0 builds have no updater). Then publish a higher version for an end-to-end test.
 
-1.0.0: Added emulator configuration panels and download links. Existing configuration keys only; run the emulator first, close it before editing, and select the config file if automatic discovery fails. Backups are stored next to the original. Fritchii configuration is informational only; its claimed compatibility is not verified. Windows runtime and emulator versions require testing. Do not redistribute bundled music without permission.
+0.2.1: Added emulator configuration panels and download links. Existing configuration keys only; run the emulator first, close it before editing, and select the config file if automatic discovery fails. Backups are stored next to the original. Fritchii configuration is informational only; its claimed compatibility is not verified. Windows runtime and emulator versions require testing. Do not redistribute bundled music without permission.
+
+Updater accepts prereleases. Use a higher version for every update; numeric tags such as v0.2.2 may be marked prerelease on GitHub. For suffixed versions upload all generated channel YAML files.

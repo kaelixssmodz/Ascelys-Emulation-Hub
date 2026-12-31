@@ -1,4 +1,7 @@
 node_modules/
 dist/
 .env
+.env.*
+*.log
 assets/music.mp3
+assets/beam.wav

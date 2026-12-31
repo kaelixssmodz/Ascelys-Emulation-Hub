@@ -1,0 +1,1 @@
+Upload these files at the root of master. Audio assets excluded pending redistribution rights. Missing audio means no music/intro sound; restore only authorized assets locally before building. Publish generated installer, blockmap and all channel YAML files in GitHub Releases, not master. Use a higher version for each new update.

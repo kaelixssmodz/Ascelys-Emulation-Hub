@@ -1,17 +1,30 @@
 'use strict';
 
 const REPO = 'kaelixssmodz/Ascelys-Emulation-Hub';
-const RELEASE_PAGE = 'https://github.com/' + REPO + '/releases/latest';
-const RELEASE_API = 'https://api.github.com/repos/' + REPO + '/releases/latest';
+const RELEASE_PAGE = 'https://github.com/' + REPO + '/releases';
+const RELEASE_API = 'https://api.github.com/repos/' + REPO + '/releases';
 
-// Releases are stable SemVer tags (vX.Y.Z), even while the app is Early Access.
-function newerStableVersion(tag, current) {
-  const parse = value => /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(value)?.slice(1).map(Number);
-  const a = parse(tag), b = parse(current);
-  if (!a || !b || [...a, ...b].some(n => !Number.isSafeInteger(n))) return false;
-  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i];
-  return false;
+// Compare SemVer, including prerelease identifiers, without allowing downgrades.
+function compareVersions(a,b) {
+  const parse = v => {
+    const m = /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/.exec(v);
+    if (!m) return null;
+    const pre = m[4]?.split('.') || [];
+    if (pre.some(x=>/^0\d+$/.test(x))) return null;
+    return {core:m.slice(1,4).map(BigInt),pre};
+  };
+  const x=parse(a),y=parse(b); if(!x||!y)return null;
+  for(let i=0;i<3;i++)if(x.core[i]!==y.core[i])return x.core[i]>y.core[i]?1:-1;
+  if(!x.pre.length||!y.pre.length)return Math.sign(y.pre.length-x.pre.length);
+  for(let i=0;i<Math.max(x.pre.length,y.pre.length);i++){
+    const u=x.pre[i],v=y.pre[i]; if(u===v)continue;
+    if(u===undefined)return -1;if(v===undefined)return 1;
+    const n=/^\d+$/.test(u),m=/^\d+$/.test(v);
+    if(n&&m)return BigInt(u)>BigInt(v)?1:-1;
+    if(n!==m)return n?-1:1;return u>v?1:-1;
+  }return 0;
 }
+function newerStableVersion(tag,current){return compareVersions(tag,current)===1;}
 
 function createUpdater({app, ipcMain, shell, dialog, getWindow, allowQuit, isPlaying,
   getLanguage, fetcher = globalThis.fetch, updaterFactory = () => require('electron-updater').autoUpdater,
@@ -20,6 +33,7 @@ function createUpdater({app, ipcMain, shell, dialog, getWindow, allowQuit, isPla
   const currentVersion = app.getVersion();
   const mode = !app.isPackaged ? 'development' : platform !== 'win32' || portable ? 'manual' : 'installer';
   let state = {phase: 'idle', mode, currentVersion, version: null, progress: 0};
+  let manualPage = RELEASE_PAGE;
   let updater, inFlight = null, installPending = false;
   const snapshot = () => ({...state});
   function publish(patch) {
@@ -39,7 +53,7 @@ function createUpdater({app, ipcMain, shell, dialog, getWindow, allowQuit, isPla
     updater = updaterFactory();
     updater.autoDownload = false;
     updater.autoInstallOnAppQuit = false;
-    updater.allowPrerelease = false;
+    updater.allowPrerelease = true;
     updater.allowDowngrade = false;
     updater.on('checking-for-update', () => publish({phase:'checking', version:null, progress:0}));
     updater.on('update-available', info => publish({phase:'available', version:info.version, progress:0}));
@@ -66,11 +80,14 @@ function createUpdater({app, ipcMain, shell, dialog, getWindow, allowQuit, isPla
             await updater.downloadUpdate();
           }
         } else {
-          const response = await fetcher(RELEASE_API, {headers:{Accept:'application/vnd.github+json','User-Agent':'Ascelys-Emulation-Hub'},signal:AbortSignal.timeout(15000)});
+          const response = await fetcher(RELEASE_API + "?per_page=100", {headers:{Accept:'application/vnd.github+json','User-Agent':'Ascelys-Emulation-Hub'},signal:AbortSignal.timeout(15000)});
           if (response.status === 404) { publish({phase:'current'}); return; }
           if (!response.ok) throw Error('GitHub HTTP ' + response.status);
-          const release = await response.json();
-          if (!release.draft && !release.prerelease && newerStableVersion(release.tag_name, currentVersion)) {
+          const releases = await response.json();
+          if (!Array.isArray(releases)) throw Error('Invalid GitHub release list');
+          const release = releases.filter(r=>!r.draft && newerStableVersion(r.tag_name,currentVersion)).sort((a,b)=>compareVersions(b.tag_name,a.tag_name))[0];
+          if (release) {
+            manualPage = RELEASE_PAGE + '/tag/' + encodeURIComponent(release.tag_name);
             publish({phase:'manual',version:release.tag_name.replace(/^v/,'')});
           } else publish({phase:'current'});
         }
@@ -87,7 +104,7 @@ function createUpdater({app, ipcMain, shell, dialog, getWindow, allowQuit, isPla
   async function action() {
     if (installPending) return snapshot();
     if (state.phase === 'manual') {
-      await shell.openExternal(RELEASE_PAGE);
+      await shell.openExternal(manualPage);
       return snapshot();
     }
     if (state.phase !== 'ready') return check();
